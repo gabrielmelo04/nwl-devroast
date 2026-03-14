@@ -1,26 +1,68 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-background: #f2f3f0;
+  --color-foreground: #111111;
+  --color-page: #0a0a0a;
+  --color-text-primary: #f2f3f0;
+  --color-text-secondary: #9ca3af;
+  --color-text-tertiary: #6b7280;
+
+  --color-accent-green: #10b981;
+  --color-accent-amber: #f59e0b;
+  --color-accent-red: #ef4444;
+  --color-accent-orange: #f97316;
+  --color-accent-cyan: #06b6d4;
+  --color-accent-blue: #3b82f6;
+
+  --color-muted: #262626;
+  --color-muted-foreground: #a3a3a3;
+  --color-border: #404040;
+  --color-border-primary: #404040;
+
+  --color-card: #171717;
+  --color-card-foreground: #f2f3f0;
+
+  --color-primary: #ff8400;
+  --color-primary-foreground: #111111;
+
+  --color-secondary: #404040;
+  --color-secondary-foreground: #f2f3f0;
+
+  --color-destructive: #d93c15;
+  --color-destructive-foreground: #ffffff;
+
+  --color-ring: #404040;
+  --color-input: #171717;
+  --color-surface: #171717;
+
+  --color-popover: #171717;
+  --color-popover-foreground: #f2f3f0;
+
+  --color-success: #dfe6e1;
+  --color-success-foreground: #004d1a;
+  --color-warning: #e9e3d8;
+  --color-warning-foreground: #804200;
+  --color-info: #dfdfe6;
+  --color-info-foreground: #000066;
+  --color-error: #e5dcda;
+  --color-error-foreground: #8c1c00;
+
+  --radius-sm: 0px;
+  --radius-md: 16px;
+  --radius-lg: 999px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: var(--color-border);
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
 }

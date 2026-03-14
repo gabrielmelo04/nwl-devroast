@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DevRoast
 
-## Getting Started
+<div align="center">
 
-First, run the development server:
+**Get brutally honest code reviews. Level up your coding game.**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+A code review app that doesn't pull punches. Submit your code, get scored, and receive a brutally honest roast.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+</div>
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Submit Your Code** - Paste any code snippet and get an instant analysis
+- **Brutal Scoring** - Get a score from 0-10 based on code quality
+- **Roast Mode** - Toggle between honest feedback and maximum sarcasm
+- **Leaderboard** - See how your code ranks against others
+- **Detailed Analysis** - Understand what's wrong and how to fix it
 
-## Learn More
+## How It Works
 
-To learn more about Next.js, take a look at the following resources:
+1. Paste your code in the input area
+2. Toggle "roast mode" for extra sarcasm
+3. Click "roast_my_code"
+4. Get your score and brutal feedback
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Tech
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Built with Next.js, Tailwind CSS, Radix UI, and Shiki.
 
-## Deploy on Vercel
+## About
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+DevRoast was built during **NLW (Next Level Week)** from **Rocketseat** - a hands-on programming event where we build real projects together.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+Made with 🔥 by the NLW community
