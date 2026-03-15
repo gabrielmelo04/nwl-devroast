@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { CodeEditorRoot as CodeEditor } from "@/components/ui/code-editor";
 import {
   LeaderboardRowCode,
   LeaderboardRowLang,
@@ -10,17 +11,6 @@ import {
   LeaderboardRowScore,
 } from "@/components/ui/leaderboard-row";
 import { Toggle } from "@/components/ui/toggle-client";
-
-const sampleCode = `function calculateTotal(items) {
-  const subtotal = items.reduce((sum, item) => {
-    return sum + item.price;
-  }, 0);
-  
-  // TODO: handle tax calculation
-  // TODO: handle currency conversion
-  
-  return subtotal;
-}`;
 
 const leaderboardData = [
   {
@@ -55,10 +45,8 @@ const leaderboardData = [
 ];
 
 export default function Home() {
-  const [code, setCode] = useState(sampleCode);
+  const [code, setCode] = useState("");
   const [roastMode, setRoastMode] = useState(false);
-
-  const lines = code.split("\n");
 
   return (
     <main className="min-h-[calc(100vh-56px)] bg-page">
@@ -79,36 +67,7 @@ export default function Home() {
         </div>
 
         <div className="flex justify-center mb-6">
-          <div className="w-[560px] h-[360px] border border-[#404040] bg-[#171717] overflow-hidden">
-            {/* Header */}
-            <div className="flex items-center gap-3 h-10 px-4 border-b border-[#404040]">
-              <span className="w-3 h-3 rounded-full bg-[#EF4444]" />
-              <span className="w-3 h-3 rounded-full bg-[#F59E0B]" />
-              <span className="w-3 h-3 rounded-full bg-[#10B981]" />
-            </div>
-            {/* Body */}
-            <div className="flex h-[calc(360px-40px)]">
-              {/* Line Numbers */}
-              <div className="w-12 py-3 px-2.5 bg-[#171717] border-r border-[#404040] flex flex-col gap-1">
-                {lines.map((_, i) => (
-                  <span
-                    key={i}
-                    className="font-mono text-[12px] text-[#6b7280] text-right"
-                  >
-                    {i + 1}
-                  </span>
-                ))}
-              </div>
-              {/* Code Input */}
-              <textarea
-                value={code}
-                onChange={(e) => setCode(e.target.value)}
-                className="flex-1 bg-[#171717] text-[#F2F3F0] font-mono text-[12px] p-3 resize-none focus:outline-none"
-                placeholder="Paste your code here..."
-                spellCheck={false}
-              />
-            </div>
-          </div>
+          <CodeEditor value={code} onCodeChange={setCode} minHeight={320} />
         </div>
 
         <div className="flex justify-between items-center w-[780px] mx-auto mb-6">
