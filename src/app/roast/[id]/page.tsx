@@ -1,16 +1,12 @@
-import { notFound } from "next/navigation";
+"use client";
+
 import { ScoreRing } from "@/components/ui/score-ring";
-import { createCaller } from "@/trpc/server";
+import { trpc } from "@/trpc/provider";
 
 interface Issue {
   type: "critical" | "warning" | "good";
   title: string;
   description: string;
-}
-
-async function getRoast(id: string) {
-  const caller = await createCaller();
-  return caller.roast.getById({ id });
 }
 
 function getVerdict(score: number): string {
@@ -41,16 +37,35 @@ function parseFeedback(feedback: string): {
   }
 }
 
-export default async function RoastPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
-  const { id } = await params;
-  const roast = await getRoast(id);
+export default function RoastPage({ params }: { params: { id: string } }) {
+  return <RoastContent id={params.id} />;
+}
+
+function RoastContent({ id }: { id: string }) {
+  const { data: roast, isLoading } = trpc.roast.getById.useQuery({ id });
+
+  if (isLoading) {
+    return (
+      <main className="min-h-screen bg-[#0A0A0A]">
+        <div className="max-w-[960px] mx-auto px-10 pt-10 flex items-center justify-center">
+          <span className="font-mono text-[14px] text-[#6B7280]">
+            loading...
+          </span>
+        </div>
+      </main>
+    );
+  }
 
   if (!roast) {
-    notFound();
+    return (
+      <main className="min-h-screen bg-[#0A0A0A]">
+        <div className="max-w-[960px] mx-auto px-10 pt-10 flex items-center justify-center">
+          <span className="font-mono text-[14px] text-[#EF4444]">
+            roast not found
+          </span>
+        </div>
+      </main>
+    );
   }
 
   const parsed = parseFeedback(roast.feedback);
