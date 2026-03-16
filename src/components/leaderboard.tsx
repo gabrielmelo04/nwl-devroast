@@ -115,9 +115,14 @@ function LeaderboardItem({
 
 export function Leaderboard({ limit = 3 }: { limit?: number }) {
   const { data: submissions, isLoading: submissionsLoading } =
-    trpc.leaderboard.getWorstSubmissions.useQuery({ limit });
+    trpc.leaderboard.getWorstSubmissions.useQuery(
+      { limit },
+      { staleTime: 1000 * 60 * 60 },
+    );
   const { data: metrics, isLoading: metricsLoading } =
-    trpc.metrics.getGlobalMetrics.useQuery();
+    trpc.metrics.getGlobalMetrics.useQuery(undefined, {
+      staleTime: 1000 * 60 * 60,
+    });
 
   const isLoading = submissionsLoading || metricsLoading;
 

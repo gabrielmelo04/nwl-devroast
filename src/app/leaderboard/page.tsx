@@ -5,7 +5,9 @@ import { trpc } from "@/trpc/provider";
 
 function LeaderboardPageContent() {
   const { data: metrics, isLoading: metricsLoading } =
-    trpc.metrics.getGlobalMetrics.useQuery();
+    trpc.metrics.getGlobalMetrics.useQuery(undefined, {
+      staleTime: 1000 * 60 * 60,
+    });
 
   if (metricsLoading || !metrics) {
     return (
