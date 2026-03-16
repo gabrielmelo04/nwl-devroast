@@ -47,6 +47,7 @@ const leaderboardData = [
 export default function Home() {
   const [code, setCode] = useState("");
   const [roastMode, setRoastMode] = useState(false);
+  const [isOverLimit, setIsOverLimit] = useState(false);
 
   return (
     <main className="min-h-[calc(100vh-56px)] bg-page">
@@ -67,7 +68,12 @@ export default function Home() {
         </div>
 
         <div className="flex justify-center mb-6">
-          <CodeEditor value={code} onCodeChange={setCode} minHeight={320} />
+          <CodeEditor
+            value={code}
+            onCodeChange={setCode}
+            minHeight={320}
+            onExceedLimit={setIsOverLimit}
+          />
         </div>
 
         <div className="flex justify-between items-center w-[780px] mx-auto mb-6">
@@ -82,7 +88,9 @@ export default function Home() {
               // maximum sarcasm enabled
             </span>
           </div>
-          <Button disabled={!roastMode}>$ roast_my_code</Button>
+          <Button disabled={!roastMode || isOverLimit || !code}>
+            $ roast_my_code
+          </Button>
         </div>
 
         <div className="flex justify-center gap-6 mb-16">

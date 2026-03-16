@@ -80,6 +80,9 @@ interface CodeEditorBaseProps
   onLanguageChange?: (language: string) => void;
   placeholder?: string;
   minHeight?: number;
+  maxHeight?: number;
+  maxLength?: number;
+  onExceedLimit?: (exceeded: boolean) => void;
 }
 
 const CodeEditorRoot = forwardRef<HTMLDivElement, CodeEditorBaseProps>(
@@ -93,6 +96,9 @@ const CodeEditorRoot = forwardRef<HTMLDivElement, CodeEditorBaseProps>(
       onLanguageChange,
       placeholder = "Paste your code here...",
       minHeight = 200,
+      maxHeight = 400,
+      maxLength = 5000,
+      onExceedLimit,
       ...props
     },
     ref,
@@ -107,6 +113,12 @@ const CodeEditorRoot = forwardRef<HTMLDivElement, CodeEditorBaseProps>(
 
     const displayLanguage =
       controlledLanguage || selectedLanguage || detectedLanguage || "plaintext";
+
+    const isOverLimit = code.length > maxLength;
+
+    useEffect(() => {
+      onExceedLimit?.(isOverLimit);
+    }, [isOverLimit, onExceedLimit]);
 
     useEffect(() => {
       if (code && !controlledLanguage && !selectedLanguage) {
@@ -193,7 +205,7 @@ const CodeEditorRoot = forwardRef<HTMLDivElement, CodeEditorBaseProps>(
           )}
         </div>
 
-        <div className="flex" style={{ minHeight }}>
+        <div className="flex" style={{ minHeight, maxHeight }}>
           <div className="w-10 py-3 px-2.5 bg-[#171717] border-r border-[#404040] flex flex-col gap-1.5">
             {code.split("\n").map((_: string, i: number) => (
               <span
@@ -205,7 +217,7 @@ const CodeEditorRoot = forwardRef<HTMLDivElement, CodeEditorBaseProps>(
             ))}
           </div>
 
-          <div className="flex-1 relative overflow-auto">
+          <div className="flex-1 relative overflow-auto" style={{ maxHeight }}>
             <Editor
               value={code}
               onValueChange={handleChange}
@@ -215,6 +227,7 @@ const CodeEditorRoot = forwardRef<HTMLDivElement, CodeEditorBaseProps>(
               style={{
                 fontFamily: "'JetBrains Mono', monospace",
                 minHeight: minHeight - 40,
+                maxHeight: maxHeight - 40,
                 color: "#f2f3f0",
               }}
               textareaClassName="outline-none"
@@ -225,6 +238,13 @@ const CodeEditorRoot = forwardRef<HTMLDivElement, CodeEditorBaseProps>(
                 {placeholder}
               </div>
             )}
+            <div
+              className={`absolute bottom-2 right-3 font-mono text-[11px] ${
+                isOverLimit ? "text-[#EF4444]" : "text-[#6B7280]"
+              }`}
+            >
+              {code.length.toLocaleString()} / {maxLength.toLocaleString()}
+            </div>
           </div>
         </div>
 
