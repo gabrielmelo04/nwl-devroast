@@ -21,8 +21,6 @@ export interface LeaderboardData {
 export async function getLeaderboardData(
   limit: number = 3,
 ): Promise<LeaderboardData> {
-  "use cache";
-
   const ctx = await createTRPCContext();
   const caller = appRouter.createCaller(ctx);
 

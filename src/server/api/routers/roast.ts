@@ -28,7 +28,7 @@ export const roastRouter = router({
           language: input.language,
           roastMode: input.roastMode,
           score: Math.round(analysis.score * 10),
-          feedback: analysis.feedback,
+          feedback: JSON.stringify(analysis),
         })
         .returning();
 

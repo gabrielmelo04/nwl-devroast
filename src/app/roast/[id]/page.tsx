@@ -1,5 +1,6 @@
 "use client";
 
+import { use } from "react";
 import { ScoreRing } from "@/components/ui/score-ring";
 import { trpc } from "@/trpc/provider";
 
@@ -37,8 +38,13 @@ function parseFeedback(feedback: string): {
   }
 }
 
-export default function RoastPage({ params }: { params: { id: string } }) {
-  return <RoastContent id={params.id} />;
+export default function RoastPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = use(params);
+  return <RoastContent id={id} />;
 }
 
 function RoastContent({ id }: { id: string }) {
@@ -116,8 +122,8 @@ function RoastContent({ id }: { id: string }) {
           </div>
 
           <div className="border border-[#2A2A2A] bg-[#111111]">
-            <div className="flex h-[200px]">
-              <div className="w-10 py-3 px-2.5 border-r border-[#2A2A2A] flex flex-col gap-1.5">
+            <div className="flex min-h-[200px] max-h-[400px]">
+              <div className="w-10 py-3 px-2.5 border-r border-[#2A2A2A] flex flex-col gap-1.5 overflow-auto">
                 {roast.code.split("\n").map((_, i) => (
                   <span
                     key={i}
@@ -203,8 +209,8 @@ function RoastContent({ id }: { id: string }) {
                   {roast.language}
                 </span>
               </div>
-              <div className="flex h-[160px]">
-                <div className="w-10 py-3 px-2.5 border-r border-[#2A2A2A] flex flex-col gap-1.5">
+              <div className="flex min-h-[160px] max-h-[300px]">
+                <div className="w-10 py-3 px-2.5 border-r border-[#2A2A2A] flex flex-col gap-1.5 overflow-auto">
                   {parsed.suggestedFix.split("\n").map((_, i) => (
                     <span
                       key={i}

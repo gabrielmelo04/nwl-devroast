@@ -29,6 +29,10 @@ const SUPPORTED_LANGUAGES = [
   { id: "css", name: "CSS" },
 ] as const;
 
+const SUPPORTED_LANGUAGE_IDS = new Set<string>(
+  SUPPORTED_LANGUAGES.map((l) => l.id),
+);
+
 const codeEditorVariants = tv({
   base: "w-full border border-[#404040] bg-[#171717] overflow-hidden",
   variants: {
@@ -44,9 +48,10 @@ const codeEditorVariants = tv({
 });
 
 const highlightSync = (code: string, lang: string): string => {
-  if (lang && lang !== "auto" && hljs.getLanguage(lang)) {
+  if (lang && lang !== "auto") {
+    const language = hljs.getLanguage(lang) ? lang : "javascript";
     try {
-      return hljs.highlight(code, { language: lang }).value;
+      return hljs.highlight(code, { language }).value;
     } catch {
       return code;
     }
@@ -111,9 +116,16 @@ const CodeEditorRoot = forwardRef<HTMLDivElement, CodeEditorBaseProps>(
       null,
     );
 
+    const supportedLang =
+      detectedLanguage && SUPPORTED_LANGUAGE_IDS.has(detectedLanguage)
+        ? detectedLanguage
+        : null;
     const displayLanguage =
-      controlledLanguage || selectedLanguage || detectedLanguage || "plaintext";
+      controlledLanguage || selectedLanguage || supportedLang || "javascript";
 
+    const lineHeight = 21;
+    const codeLines = code.split("\n").length;
+    const calculatedHeight = Math.max(codeLines * lineHeight + 24, minHeight);
     const isOverLimit = code.length > maxLength;
 
     useEffect(() => {
@@ -123,10 +135,13 @@ const CodeEditorRoot = forwardRef<HTMLDivElement, CodeEditorBaseProps>(
     useEffect(() => {
       if (code && !controlledLanguage && !selectedLanguage) {
         detectLanguageAsync(code).then((lang) => {
-          setDetectedLanguage(lang);
+          if (lang && SUPPORTED_LANGUAGE_IDS.has(lang)) {
+            setDetectedLanguage(lang);
+            onLanguageChange?.(lang);
+          }
         });
       }
-    }, [code, controlledLanguage, selectedLanguage]);
+    }, [code, controlledLanguage, selectedLanguage, onLanguageChange]);
 
     const highlightedCode = useMemo(
       () => highlightSync(code, displayLanguage),
@@ -139,8 +154,9 @@ const CodeEditorRoot = forwardRef<HTMLDivElement, CodeEditorBaseProps>(
 
       if (newCode && !controlledLanguage && !selectedLanguage) {
         detectLanguageAsync(newCode).then((lang) => {
-          if (lang) {
+          if (lang && SUPPORTED_LANGUAGE_IDS.has(lang)) {
             setDetectedLanguage(lang);
+            onLanguageChange?.(lang);
           }
         });
       }
@@ -205,7 +221,7 @@ const CodeEditorRoot = forwardRef<HTMLDivElement, CodeEditorBaseProps>(
           )}
         </div>
 
-        <div className="flex" style={{ minHeight, maxHeight }}>
+        <div className="flex" style={{ minHeight }}>
           <div className="w-10 py-3 px-2.5 bg-[#171717] border-r border-[#404040] flex flex-col gap-1.5">
             {code.split("\n").map((_: string, i: number) => (
               <span
@@ -217,7 +233,10 @@ const CodeEditorRoot = forwardRef<HTMLDivElement, CodeEditorBaseProps>(
             ))}
           </div>
 
-          <div className="flex-1 relative overflow-auto" style={{ maxHeight }}>
+          <div
+            className="flex-1 relative overflow-auto"
+            style={{ minHeight: calculatedHeight }}
+          >
             <Editor
               value={code}
               onValueChange={handleChange}
@@ -226,9 +245,9 @@ const CodeEditorRoot = forwardRef<HTMLDivElement, CodeEditorBaseProps>(
               className="font-mono text-[13px] leading-relaxed"
               style={{
                 fontFamily: "'JetBrains Mono', monospace",
-                minHeight: minHeight - 40,
-                maxHeight: maxHeight - 40,
+                minHeight: calculatedHeight - 40,
                 color: "#f2f3f0",
+                whiteSpace: "pre",
               }}
               textareaClassName="outline-none"
               preClassName="outline-none"
@@ -243,7 +262,7 @@ const CodeEditorRoot = forwardRef<HTMLDivElement, CodeEditorBaseProps>(
                 isOverLimit ? "text-[#EF4444]" : "text-[#6B7280]"
               }`}
             >
-              {code.length.toLocaleString()} / {maxLength.toLocaleString()}
+              {code.length} / {maxLength}
             </div>
           </div>
         </div>
