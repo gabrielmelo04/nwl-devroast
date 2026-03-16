@@ -50,9 +50,7 @@ export function HomeClient() {
               // maximum sarcasm enabled
             </span>
           </div>
-          <Button disabled={!roastMode || isOverLimit || !code}>
-            $ roast_my_code
-          </Button>
+          <Button disabled={isOverLimit || !code}>$ roast_my_code</Button>
         </div>
 
         <div className="flex justify-center gap-6 mb-16">

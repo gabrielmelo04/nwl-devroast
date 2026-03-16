@@ -204,18 +204,18 @@ export function RoastClient({ id }: RoastClientProps) {
                   {roast.language}
                 </span>
               </div>
-              <div className="flex min-h-[160px] max-h-[300px]">
-                <div className="w-10 py-3 px-2.5 border-r border-[#2A2A2A] flex flex-col gap-1.5 overflow-auto">
+              <div className="flex max-h-[300px] overflow-auto">
+                <div className="w-10 py-3 px-2.5 border-r border-[#2A2A2A] flex-shrink-0">
                   {parsed.suggestedFix.split("\n").map((_, i) => (
                     <span
                       key={i}
-                      className="font-mono text-[12px] text-[#6B7280] text-right"
+                      className="font-mono text-[12px] text-[#6B7280] text-right block leading-[1.5]"
                     >
                       {i + 1}
                     </span>
                   ))}
                 </div>
-                <pre className="flex-1 p-4 font-mono text-[12px] text-[#F2F3F0] overflow-auto whitespace-pre">
+                <pre className="flex-1 p-4 font-mono text-[12px] text-[#F2F3F0] whitespace-pre leading-[1.5]">
                   {parsed.suggestedFix}
                 </pre>
               </div>

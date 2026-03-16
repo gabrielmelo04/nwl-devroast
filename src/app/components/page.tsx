@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import {
   AnalysisCardDescription,
@@ -277,8 +278,10 @@ export default function ComponentsPage() {
         </div>
         <NavbarRoot variant="dark">
           <NavbarLogo>
-            <NavbarLogoPrompt>&gt;</NavbarLogoPrompt>
-            <NavbarLogoText>devroast</NavbarLogoText>
+            <Link href="/">
+              <NavbarLogoPrompt>&gt;</NavbarLogoPrompt>
+              <NavbarLogoText>devroast</NavbarLogoText>
+            </Link>
           </NavbarLogo>
           <div style={{ flex: 1 }} />
           <NavbarLinks>
