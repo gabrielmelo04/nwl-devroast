@@ -20,6 +20,9 @@ export default function Home() {
     onSuccess: (data) => {
       router.push(`/roast/${data.id}`);
     },
+    onError: (error) => {
+      alert(`Erro: ${error.message}`);
+    },
   });
 
   return (
