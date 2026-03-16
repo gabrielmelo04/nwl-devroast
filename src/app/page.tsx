@@ -1,53 +1,29 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Leaderboard } from "@/components/leaderboard";
+import { Metrics } from "@/components/metrics";
 import { Button } from "@/components/ui/button";
 import { CodeEditorRoot as CodeEditor } from "@/components/ui/code-editor";
-import {
-  LeaderboardRowCode,
-  LeaderboardRowLang,
-  LeaderboardRowRank,
-  LeaderboardRowRoot,
-  LeaderboardRowScore,
-} from "@/components/ui/leaderboard-row";
 import { Toggle } from "@/components/ui/toggle-client";
-
-const leaderboardData = [
-  {
-    rank: 1,
-    score: 1.2,
-    codePreview: [
-      'eval(prompt("enter code"))',
-      "document.write(response)",
-      "// trust the user lol",
-    ],
-    language: "javascript",
-  },
-  {
-    rank: 2,
-    score: 1.8,
-    codePreview: [
-      "if (x == true) { return true; }",
-      "else if (x == false) { return false; }",
-      "else { return !false; }",
-    ],
-    language: "typescript",
-  },
-  {
-    rank: 3,
-    score: 2.1,
-    codePreview: [
-      "SELECT * FROM users WHERE 1=1",
-      "-- TODO: add authentication",
-    ],
-    language: "sql",
-  },
-];
+import { trpc } from "@/trpc/provider";
 
 export default function Home() {
+  const router = useRouter();
   const [code, setCode] = useState("");
+  const [language, setLanguage] = useState("javascript");
   const [roastMode, setRoastMode] = useState(false);
   const [isOverLimit, setIsOverLimit] = useState(false);
+
+  const createRoast = trpc.roast.create.useMutation({
+    onSuccess: (data) => {
+      router.push(`/roast/${data.id}`);
+    },
+    onError: (error) => {
+      alert(`Erro: ${error.message}`);
+    },
+  });
 
   return (
     <main className="min-h-[calc(100vh-56px)] bg-page">
@@ -71,6 +47,7 @@ export default function Home() {
           <CodeEditor
             value={code}
             onCodeChange={setCode}
+            onLanguageChange={(lang) => setLanguage(lang || "javascript")}
             minHeight={320}
             onExceedLimit={setIsOverLimit}
           />
@@ -88,19 +65,24 @@ export default function Home() {
               // maximum sarcasm enabled
             </span>
           </div>
-          <Button disabled={!roastMode || isOverLimit || !code}>
-            $ roast_my_code
+          <Button
+            disabled={
+              !roastMode || isOverLimit || !code || createRoast.isPending
+            }
+            onClick={() =>
+              createRoast.mutate({
+                code,
+                language,
+                roastMode: roastMode ? "sarcastic" : "honest",
+              })
+            }
+          >
+            {createRoast.isPending ? "$ analisando..." : "$ roast_my_code"}
           </Button>
         </div>
 
         <div className="flex justify-center gap-6 mb-16">
-          <span className="font-mono text-[12px] text-text-tertiary">
-            2,847 codes roasted
-          </span>
-          <span className="font-mono text-[12px] text-text-tertiary">·</span>
-          <span className="font-mono text-[12px] text-text-tertiary">
-            avg score: 4.2/10
-          </span>
+          <Metrics />
         </div>
 
         <div className="flex flex-col items-center gap-6 w-full mb-[60px]">
@@ -122,42 +104,7 @@ export default function Home() {
             // the worst code on the internet, ranked by shame
           </p>
 
-          <div className="w-full border border-[#404040]">
-            {/* Table Header */}
-            <div className="flex items-center py-2.5 px-5 bg-[#171717] border-b border-[#404040]">
-              <span className="w-[50px] font-mono text-[12px] font-medium text-text-tertiary">
-                rank
-              </span>
-              <span className="w-[70px] font-mono text-[12px] font-medium text-text-tertiary">
-                score
-              </span>
-              <span className="flex-1 font-mono text-[12px] font-medium text-text-tertiary">
-                code
-              </span>
-              <span className="w-[100px] font-mono text-[12px] font-medium text-text-tertiary">
-                lang
-              </span>
-            </div>
-            {leaderboardData.map((item) => (
-              <LeaderboardRowRoot key={item.rank}>
-                <LeaderboardRowRank>#{item.rank}</LeaderboardRowRank>
-                <LeaderboardRowScore>
-                  {item.score.toFixed(1)}
-                </LeaderboardRowScore>
-                <LeaderboardRowCode>
-                  {item.codePreview.join(" ")}
-                </LeaderboardRowCode>
-                <LeaderboardRowLang>{item.language}</LeaderboardRowLang>
-              </LeaderboardRowRoot>
-            ))}
-          </div>
-
-          <p className="font-mono text-[12px] text-text-tertiary">
-            showing top 3 of 2,847 ·{" "}
-            <a href="/leaderboard" className="hover:underline">
-              view full leaderboard &gt;&gt;
-            </a>
-          </p>
+          <Leaderboard />
         </div>
       </div>
     </main>
