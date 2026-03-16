@@ -103,8 +103,8 @@ Uso:
 
 ## Server Components
 
-Para componentes que usam bibliotecas client-side (shiki, radix-ui), criar como Server Component usando `async function` quando possível.
+Para componentes que usam bibliotecas client-side (shiki, base-ui), criar como Server Component usando `async function` quando possível.
 
-## Radix UI
+## Base UI
 
-Para comportamentos interativos (toggle, dropdown, etc), usar primitivos do @radix-ui/react-*. Não instalar @base-ui-components.
+Para comportamentos interativos (collapsible, accordion, dropdown, etc), usar primitivos do `@base-ui/react`.
