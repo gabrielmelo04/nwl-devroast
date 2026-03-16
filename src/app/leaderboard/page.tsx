@@ -60,7 +60,7 @@ function LeaderboardPageContent() {
           </div>
         </div>
 
-        <Leaderboard />
+        <Leaderboard limit={20} />
       </div>
     </main>
   );

@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/leaderboard-row";
 import { trpc } from "@/trpc/provider";
 
-function LeaderboardSkeleton() {
+function LeaderboardSkeleton({ count = 3 }: { count?: number }) {
   return (
     <div className="w-full border border-[#404040]">
       <div className="flex items-center py-2.5 px-5 bg-[#171717] border-b border-[#404040]">
@@ -31,7 +31,7 @@ function LeaderboardSkeleton() {
           lang
         </span>
       </div>
-      {[1, 2, 3].map((i) => (
+      {Array.from({ length: count }).map((_, i) => (
         <LeaderboardRowRoot key={i}>
           <span className="w-[50px] font-mono text-[12px] text-[#6B7280]">
             <div className="h-4 w-6 bg-[#2A2A2A] animate-pulse rounded" />
@@ -113,9 +113,9 @@ function LeaderboardItem({
   );
 }
 
-export function Leaderboard() {
+export function Leaderboard({ limit = 3 }: { limit?: number }) {
   const { data: submissions, isLoading: submissionsLoading } =
-    trpc.leaderboard.getWorstSubmissions.useQuery({ limit: 3 });
+    trpc.leaderboard.getWorstSubmissions.useQuery({ limit });
   const { data: metrics, isLoading: metricsLoading } =
     trpc.metrics.getGlobalMetrics.useQuery();
 
@@ -124,7 +124,7 @@ export function Leaderboard() {
   if (isLoading || !submissions || !metrics) {
     return (
       <>
-        <LeaderboardSkeleton />
+        <LeaderboardSkeleton count={limit} />
         <LeaderboardFooterSkeleton />
       </>
     );
