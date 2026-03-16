@@ -66,9 +66,7 @@ export default function Home() {
             </span>
           </div>
           <Button
-            disabled={
-              !roastMode || isOverLimit || !code || createRoast.isPending
-            }
+            disabled={isOverLimit || !code || createRoast.isPending}
             onClick={() =>
               createRoast.mutate({
                 code,
