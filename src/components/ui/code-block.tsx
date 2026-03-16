@@ -11,6 +11,8 @@ export async function CodeBlock({
   lang = "javascript",
   filename,
 }: CodeBlockProps) {
+  "use cache";
+
   const html = await codeToHtml(code, {
     lang,
     theme: "vesper",

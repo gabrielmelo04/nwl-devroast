@@ -1,4 +1,6 @@
-import { forwardRef, type HTMLAttributes } from "react";
+"use client";
+
+import { forwardRef, type HTMLAttributes, useId } from "react";
 import { twMerge } from "tailwind-merge";
 
 export interface ScoreRingProps extends HTMLAttributes<HTMLDivElement> {
@@ -12,7 +14,7 @@ const ScoreRing = forwardRef<HTMLDivElement, ScoreRingProps>(
     const circumference = 2 * Math.PI * 45;
     const strokeDashoffset = circumference - (percentage / 100) * circumference;
 
-    const gradientId = `score-gradient-${Math.random().toString(36).substr(2, 9)}`;
+    const gradientId = useId();
 
     return (
       <div
